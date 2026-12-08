@@ -18,7 +18,8 @@ export function PlayIcon({ size = 16 }: { size?: number }) {
 }
 
 /**
- * App Store + Google Play pair. `onDark` for photography or ink surfaces,
+ * App Store button, plus Google Play once `SITE.playStoreUrl` is set (there's
+ * no Android version yet). `onDark` for photography or ink surfaces,
  * `onLight` for canvas/paper.
  */
 export function StoreButtons({ tone = "onDark" }: { tone?: "onDark" | "onLight" }) {
@@ -43,16 +44,18 @@ export function StoreButtons({ tone = "onDark" }: { tone?: "onDark" | "onLight" 
           <span className="block text-[15px] font-semibold">App Store</span>
         </span>
       </Link>
-      <Link
-        href="/#download"
-        className={`group flex items-center gap-2.5 rounded-full py-3 pl-5 pr-6 transition-all duration-300 hover:-translate-y-0.5 ${secondary}`}
-      >
-        <PlayIcon size={18} />
-        <span className="text-left leading-none">
-          <span className="block text-[10px] font-medium opacity-70">Get it on</span>
-          <span className="block text-[15px] font-semibold">Google Play</span>
-        </span>
-      </Link>
+      {SITE.playStoreUrl && (
+        <Link
+          href={SITE.playStoreUrl}
+          className={`group flex items-center gap-2.5 rounded-full py-3 pl-5 pr-6 transition-all duration-300 hover:-translate-y-0.5 ${secondary}`}
+        >
+          <PlayIcon size={18} />
+          <span className="text-left leading-none">
+            <span className="block text-[10px] font-medium opacity-70">Get it on</span>
+            <span className="block text-[15px] font-semibold">Google Play</span>
+          </span>
+        </Link>
+      )}
     </div>
   );
 }

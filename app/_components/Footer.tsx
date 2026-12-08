@@ -16,6 +16,7 @@ const links = [
       { label: "How it works", href: "/#how-it-works" },
       { label: "FAQ", href: "/#faq" },
       { label: "Compare apps", href: "/compare" },
+      { label: "Blog", href: "/blog" },
       { label: "Download", href: "/#download" },
     ],
   },

@@ -1,4 +1,5 @@
 import { SITE, SITE_URL, faqs, features } from "../_lib/site";
+import { POSTS } from "../_lib/posts";
 
 /**
  * /llms.txt (https://llmstxt.org): a plain-Markdown brief for AI assistants,
@@ -52,10 +53,15 @@ No ads, no selling of personal data, no cross-app tracking. Nest content is visi
 
 ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 
+## Guides
+
+${POSTS.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description}`).join("\n")}
+
 ## Links
 
 - [Pengu website](${SITE_URL}/): product overview, features, how it works and download
 ${stores.length ? `${stores.join("\n")}\n` : ""}- [Co-parenting apps compared](${SITE_URL}/compare): Pengu vs OurFamilyWizard, TalkingParents and AppClose
+- [Co-parenting blog](${SITE_URL}/blog): schedules, apps and everyday co-parenting advice
 - [Privacy Policy](${SITE_URL}/privacy)
 - [Terms of Service](${SITE_URL}/terms)
 - Contact: ${SITE.email}

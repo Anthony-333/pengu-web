@@ -45,6 +45,7 @@ export function LegalPage({
   title,
   eyebrow = "Legal",
   dated = true,
+  meta,
   intro,
   toc,
   children,
@@ -55,6 +56,8 @@ export function LegalPage({
   eyebrow?: string;
   /** Show the "Effective" date (legal pages only). */
   dated?: boolean;
+  /** A line under the title in place of the "Effective" date (e.g. a blog byline). */
+  meta?: ReactNode;
   intro: ReactNode;
   toc: TocItem[];
   children: ReactNode;
@@ -69,11 +72,13 @@ export function LegalPage({
           <p className="text-xs font-semibold text-accent-ink uppercase tracking-widest mb-3">
             {eyebrow}
           </p>
-          <h1 className={`text-4xl sm:text-5xl font-bold text-ink tracking-tight ${dated ? "mb-4" : "mb-8"}`}>
+          <h1 className={`text-4xl sm:text-5xl font-bold text-ink tracking-tight ${dated || meta ? "mb-4" : "mb-8"}`}>
             {title}
           </h1>
-          {dated && (
-            <p className="text-sm text-ink-3 mb-8">Effective {LEGAL.effectiveDate}</p>
+          {meta ? (
+            <p className="text-sm text-ink-3 mb-8">{meta}</p>
+          ) : (
+            dated && <p className="text-sm text-ink-3 mb-8">Effective {LEGAL.effectiveDate}</p>
           )}
           <div className="text-lg text-ink-2 leading-relaxed mb-10">{intro}</div>
 
@@ -95,7 +100,7 @@ export function LegalPage({
             </ol>
           </nav>
 
-          <article className="space-y-12 text-ink-2 leading-relaxed [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-2 [&_ul]:mb-4 [&_strong]:text-ink [&_strong]:font-semibold [&_a]:text-accent-ink [&_a]:underline [&_a]:underline-offset-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-ink [&_h3]:mt-6 [&_h3]:mb-3">
+          <article className="space-y-12 text-ink-2 leading-relaxed [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-2 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-2 [&_ol]:mb-4 [&_strong]:text-ink [&_strong]:font-semibold [&_a]:text-accent-ink [&_a]:underline [&_a]:underline-offset-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-ink [&_h3]:mt-6 [&_h3]:mb-3">
             {children}
           </article>
           {after}
