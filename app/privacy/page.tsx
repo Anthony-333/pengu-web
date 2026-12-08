@@ -386,7 +386,8 @@ export default function PrivacyPage() {
           doesn&apos;t use advertising or analytics cookies. We use Vercel Web Analytics to
           count page views. It sets no cookies and records the page visited, the referring
           site, and your browser, operating system, device type and country, without
-          identifying you. We also use Vercel Speed Insights, which measures how quickly pages
+          identifying you. We also use Ahrefs Web Analytics, which likewise counts visits
+          without cookies and without identifying you, and Vercel Speed Insights, which measures how quickly pages
           load, without cookies. Our hosting provider may keep standard server logs (such as IP
           address and browser type) to operate and secure the site.
         </p>

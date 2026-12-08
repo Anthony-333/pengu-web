@@ -63,6 +63,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-canvas text-ink">
         {children}
+        {/* Ahrefs Web Analytics. React hoists async scripts into <head>, where Ahrefs' verifier looks. */}
+        <script async src="https://analytics.ahrefs.com/analytics.js" data-key="Ohzms/tOc5R0liSveCzxUw" />
         <Analytics />
         <SpeedInsights />
       </body>
